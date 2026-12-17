@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Yadu Krishnan M · Island Drive</title>
+    <meta name="description" content="Drive around a small island to explore the portfolio of Yadu Krishnan M, Full-Stack Software Engineer.">
+    <meta name="theme-color" content="#9fdcf0">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script type="module" crossorigin src="./assets/index-Bh6eeLVl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RuWf7quG.css">
+</head>
+<body>
+    <div class="game">
+        <canvas class="js-canvas canvas" aria-label="3D island you can drive around"></canvas>
+
+        <!-- Touch joystick (appears under the thumb) -->
+        <div class="js-nipple nipple" aria-hidden="true"><div class="nipple-base"></div><div class="js-nipple-knob nipple-knob"></div></div>
+
+        <!-- Top bar: menu trigger + status + map trigger (same structure as the reference) -->
+        <button class="js-menu-trigger round-button menu-trigger" aria-label="Open menu">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <button class="js-map-trigger round-button map-trigger" aria-label="Open map (M)">
+            <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+        </button>
+
+        <div class="hud">
+            <div class="js-zone-title zone-title" aria-live="polite"></div>
+            <div class="hud-chips">
+                <div class="chip" title="Places visited"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="js-visited">0/0</span></div>
+                <div class="chip" title="Skill orbs collected"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span class="js-orbs">0/0</span></div>
+                <div class="chip chip-speed" title="Speed"><span class="js-speed">0</span><small>km/h</small></div>
+            </div>
+        </div>
+
+        <!-- Contextual buttons (interact, unstuck) -->
+        <div class="js-context-buttons context-buttons">
+            <button class="js-context-button context-button" data-name="interact"><span class="key-hint">Enter</span><span class="js-context-label">Open</span></button>
+            <button class="js-context-button context-button is-warning" data-name="unstuck">Unstuck</button>
+        </div>
+
+        <!-- Controls hint shown at the start -->
+        <div class="js-hint hint" aria-live="polite"></div>
+
+        <!-- Notifications -->
+        <div class="js-notifications notifications" aria-live="polite"></div>
+
+        <!-- Menu -->
+        <div class="js-menu menu" role="dialog" aria-modal="true" aria-label="Menu">
+            <div class="menu-inner">
+                <nav class="menu-nav">
+                    <button class="js-menu-item menu-item" data-name="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></button>
+                    <button class="js-menu-item menu-item" data-name="options" aria-label="Options"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+                    <button class="js-menu-item menu-item" data-name="controls" aria-label="Controls"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/></svg></button>
+                    <button class="js-menu-item menu-item" data-name="credits" aria-label="Credits"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+                </nav>
+                <div class="menu-content">
+                    <button class="js-menu-close round-button small close-button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+                    <section class="js-menu-section menu-section" data-name="home">
+                        <h2 class="title">Hi, I'm <span class="js-first-name"></span>!</h2>
+                        <p class="js-home-intro lead"></p>
+                        <p>This island is my portfolio. Drive around to visit my school, college, every company I've worked at, a garden of skills, my projects, a post office, and a lighthouse at the end of the road.</p>
+                        <p>Pull up next to a place and press <span class="key">Enter</span> to look inside. Knock things over if you like — nothing breaks for good.</p>
+                        <div class="button-row">
+                            <a class="js-cv-link button primary" download>Download CV</a>
+                            <button class="js-open-quick button">Read it as a page</button>
+                        </div>
+                    </section>
+
+                    <section class="js-menu-section menu-section" data-name="options">
+                        <h2 class="title">Options</h2>
+                        <table class="options">
+                            <tr><td>Sound</td><td><button class="js-audio-toggle button small"></button></td></tr>
+                            <tr><td>Volume</td><td><input class="js-volume" type="range" min="0" max="1" step="0.05" aria-label="Volume"></td></tr>
+                            <tr><td>Quality</td><td><div class="segmented js-quality"><button data-value="auto">Auto</button><button data-value="high">High</button><button data-value="low">Low</button></div></td></tr>
+                            <tr><td>Reduce motion</td><td><button class="js-motion-toggle button small"></button></td></tr>
+                            <tr><td>I'm stuck!</td><td><button class="js-respawn button small">Respawn</button></td></tr>
+                            <tr><td>Reset objects</td><td><button class="js-reset button small">Reset</button></td></tr>
+                            <tr><td>Progress</td><td><button class="js-reset-progress button small">Forget visits</button></td></tr>
+                            <tr><td>Performance</td><td><span class="js-fps">–</span> fps</td></tr>
+                        </table>
+                    </section>
+
+                    <section class="js-menu-section menu-section" data-name="controls">
+                        <h2 class="title">Controls</h2>
+                        <div class="controls-columns">
+                            <div>
+                                <h3>Keyboard</h3>
+                                <table class="keys">
+                                    <tr><td><span class="key">W A S D</span> / <span class="key">Arrows</span></td><td>Drive &amp; steer</td></tr>
+                                    <tr><td><span class="key">Shift</span></td><td>Boost</td></tr>
+                                    <tr><td><span class="key">B</span> / <span class="key">Ctrl</span></td><td>Brake</td></tr>
+                                    <tr><td><span class="key">Space</span></td><td>Jump</td></tr>
+                                    <tr><td><span class="key">Enter</span> / <span class="key">E</span></td><td>Interact</td></tr>
+                                    <tr><td><span class="key">M</span></td><td>Map</td></tr>
+                                    <tr><td><span class="key">R</span></td><td>Respawn</td></tr>
+                                    <tr><td><span class="key">H</span></td><td>Honk</td></tr>
+                                    <tr><td><span class="key">L</span></td><td>Mute</td></tr>
+                                    <tr><td><span class="key">Esc</span></td><td>Menu / close</td></tr>
+                                    <tr><td>Drag · Wheel</td><td>Look around · Zoom</td></tr>
+                                </table>
+                            </div>
+                            <div>
+                                <h3>Touch</h3>
+                                <table class="keys">
+                                    <tr><td>Drag anywhere</td><td>Drive toward that direction</td></tr>
+                                    <tr><td>Quick tap</td><td>Jump</td></tr>
+                                    <tr><td>Pinch</td><td>Zoom</td></tr>
+                                    <tr><td>Open button</td><td>Interact</td></tr>
+                                </table>
+                                <h3>Gamepad</h3>
+                                <table class="keys">
+                                    <tr><td>R2 / L2</td><td>Accelerate / reverse</td></tr>
+                                    <tr><td>Left stick</td><td>Steer</td></tr>
+                                    <tr><td>Circle / B</td><td>Boost</td></tr>
+                                    <tr><td>Triangle / Y</td><td>Jump</td></tr>
+                                    <tr><td>Square / X</td><td>Brake</td></tr>
+                                    <tr><td>Cross / A</td><td>Interact</td></tr>
+                                    <tr><td>Right stick</td><td>Look around</td></tr>
+                                    <tr><td>Start</td><td>Menu</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="js-menu-section menu-section" data-name="credits">
+                        <h2 class="title">Credits</h2>
+                        <p>Design, content and island world: <strong class="js-owner-name"></strong>.</p>
+                        <p>Engine architecture (ordered game loop, Rapier raycast vehicle, physical props, camera, interactive points, menu / map structure) adapted from <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noopener">folio-2025</a> by Bruno Simon, used under the MIT License. No art, models, sounds or fonts from that project are used.</p>
+                        <p>Built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT), <a href="https://rapier.rs" target="_blank" rel="noopener">Rapier</a> (Apache-2.0) and <a href="https://vitejs.dev" target="_blank" rel="noopener">Vite</a> (MIT). Fonts: Fredoka and Nunito (SIL Open Font License). Every sound is synthesized live in your browser.</p>
+                        <p><a href="./LICENSE-THIRD-PARTY.md" target="_blank">Third-party licences</a></p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal host (location panels, map) -->
+        <div class="js-modal modal" role="dialog" aria-modal="true">
+            <div class="modal-card">
+                <header class="modal-header"><div class="js-modal-eyebrow eyebrow"></div><h2 class="js-modal-title"></h2>
+                    <button class="js-modal-close round-button small close-button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </header>
+                <div class="js-modal-body modal-body js-scrollable"></div>
+            </div>
+        </div>
+
+        <div class="js-overlay overlay"></div>
+    </div>
+
+    <!-- Loading / start screen -->
+    <div class="js-loader loader">
+        <div class="loader-card">
+            <div class="loader-eyebrow">Portfolio · Island Drive</div>
+            <h1 class="loader-title">Yadu Krishnan M</h1>
+            <p class="loader-subtitle">Full-Stack Software Engineer</p>
+            <div class="loader-track"><div class="js-loader-bar loader-bar"></div></div>
+            <div class="js-loader-label loader-label">Loading</div>
+            <button class="js-start button primary big" disabled>Start driving</button>
+            <p class="loader-note">Sound starts when you press Start. <button class="js-loader-quick link-button">Prefer a plain page?</button></p>
+        </div>
+        <div class="no-webgl-message">
+            <p>Your browser can't display the 3D island (WebGL is unavailable).</p>
+            <button class="js-loader-quick button primary">Open the portfolio as a page</button>
+        </div>
+    </div>
+
+    <!-- Plain portfolio (accessible, no driving needed) -->
+    <div class="js-quick quick" role="dialog" aria-modal="true" aria-label="Portfolio">
+        <div class="quick-inner js-scrollable">
+            <button class="js-quick-close round-button small close-button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <div class="js-quick-body"></div>
+        </div>
+    </div>
+
+    <noscript>This portfolio needs JavaScript. You can <a href="./cv/Yadu-Krishnan-M-CV.pdf">download the CV</a> instead.</noscript>
+</body>
+</html>
